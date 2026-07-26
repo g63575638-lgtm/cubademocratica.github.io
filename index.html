@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>República Democrática de Cuba · Official Portal</title>
-    <!-- Favicon (COA) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <!-- Favicon using COA.webp -->
+    <link rel="icon" type="image/webp" href="COA.webp">
+    <link rel="shortcut icon" type="image/webp" href="COA.webp">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Inter Font -->
@@ -614,7 +615,7 @@
         </div>
     </section>
 
-    <!-- ABOUT US (with accordion) -->
+    <!-- ABOUT US -->
     <section>
         <div class="container">
             <h2 class="section-title reveal">
@@ -905,7 +906,6 @@
                 const item = this.parentElement;
                 const isActive = item.classList.contains('active');
 
-                // Close all siblings
                 const parent = item.parentElement;
                 parent.querySelectorAll('.accordion-item').forEach(child => {
                     child.classList.remove('active');
@@ -917,7 +917,7 @@
             });
         });
 
-        // Scroll reveal (Intersection Observer)
+        // Scroll reveal
         const revealElements = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -936,7 +936,7 @@
 
 <!-- 
     IMAGES required in same folder:
-    - COA.webp
+    - COA.webp (used as favicon, header, and hero)
     - flagdecuba.webp
     - Cubaanse_Trogon.jpg
     - mariposa.jpeg
