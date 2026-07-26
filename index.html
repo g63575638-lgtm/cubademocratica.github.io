@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>República Democrática de Cuba · Official Portal</title>
+    <!-- Favicon (COA) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Inter Font -->
@@ -26,35 +28,21 @@
 
         /* ----- ANIMATIONS ----- */
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(32px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(32px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .animate {
             animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-scale {
             animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-delay-1 { animation-delay: 0.08s; opacity: 0; }
         .animate-delay-2 { animation-delay: 0.16s; opacity: 0; }
         .animate-delay-3 { animation-delay: 0.24s; opacity: 0; }
@@ -66,7 +54,7 @@
             padding: 0 48px;
         }
 
-        /* ----- HEADER : ultra clean, only COA ----- */
+        /* ----- HEADER ----- */
         header {
             background: #0b1e33;
             padding: 20px 0;
@@ -139,14 +127,8 @@
             color: #0b1e33;
             box-shadow: 0 2px 12px rgba(0,0,0,0.12);
         }
-
-        .lang-btn:hover {
-            color: #ffffff;
-        }
-
-        .lang-btn.active:hover {
-            color: #0b1e33;
-        }
+        .lang-btn:hover { color: #ffffff; }
+        .lang-btn.active:hover { color: #0b1e33; }
 
         .gov-badge {
             color: rgba(255,255,255,0.3);
@@ -180,24 +162,13 @@
             color: #0b1e33;
             margin-bottom: 18px;
         }
-
-        .hero h1 .accent {
-            color: #c9a84c;
-            font-weight: 600;
-        }
-
+        .hero h1 .accent { color: #c9a84c; font-weight: 600; }
         .hero p {
             font-size: 1.05rem;
             color: #4a5e76;
             max-width: 520px;
             margin-bottom: 28px;
             line-height: 1.7;
-        }
-
-        .hero-flag {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
         }
 
         .hero-flag img {
@@ -208,8 +179,9 @@
             border: 1px solid #e8ebef;
             box-shadow: 0 8px 40px rgba(0,0,0,0.04);
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+            margin-left: auto;
         }
-
         .hero-flag img:hover {
             transform: scale(1.01);
             box-shadow: 0 12px 56px rgba(0,0,0,0.08);
@@ -221,18 +193,38 @@
             gap: 14px;
             margin-top: 4px;
         }
+        .coa-line img { height: 40px; width: auto; opacity: 0.7; }
+        .coa-line span { font-size: 0.8rem; color: #6a7e96; letter-spacing: 0.04em; }
 
-        .coa-line img {
-            height: 40px;
-            width: auto;
-            opacity: 0.7;
+        /* ----- SECTION TITLE ----- */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b1e33;
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
         }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 3px;
+            background: #c9a84c;
+            margin-top: 10px;
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+        .section-title:hover::after { width: 68px; }
 
-        .coa-line span {
-            font-size: 0.8rem;
-            color: #6a7e96;
-            letter-spacing: 0.04em;
-            font-weight: 400;
+        .section-sub {
+            font-size: 1rem;
+            color: #4a5e76;
+            max-width: 680px;
+            margin-top: 16px;
+            margin-bottom: 48px;
+            line-height: 1.7;
         }
 
         /* ----- NATIONAL ATTRIBUTES ----- */
@@ -260,13 +252,11 @@
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: default;
         }
-
         .attr-item:hover {
             border-color: #c9a84c;
             transform: translateY(-4px);
             box-shadow: 0 8px 32px rgba(11, 30, 51, 0.06);
         }
-
         .attr-item img {
             width: 60px;
             height: 60px;
@@ -276,77 +266,18 @@
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             flex-shrink: 0;
         }
-
         .attr-item:hover img {
             border-color: #c9a84c;
             transform: scale(1.05);
         }
-
-        .attr-item .attr-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .attr-item .attr-name {
-            font-weight: 600;
-            color: #0b1e33;
-            font-size: 1.05rem;
-            letter-spacing: -0.01em;
-        }
-
-        .attr-item .attr-label {
-            font-size: 0.7rem;
-            color: #7a8e9e;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            font-weight: 500;
-        }
-
-        .attr-item .attr-sci {
-            font-size: 0.75rem;
-            color: #c9a84c;
-            font-weight: 400;
-            font-style: italic;
-        }
+        .attr-item .attr-name { font-weight: 600; color: #0b1e33; font-size: 1.05rem; }
+        .attr-item .attr-label { font-size: 0.7rem; color: #7a8e9e; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+        .attr-item .attr-sci { font-size: 0.75rem; color: #c9a84c; font-style: italic; }
 
         /* ----- SECTIONS ----- */
         section {
             padding: 64px 0;
             border-bottom: 1px solid #edf0f4;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #0b1e33;
-            margin-bottom: 8px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 44px;
-            height: 3px;
-            background: #c9a84c;
-            margin-top: 10px;
-            border-radius: 2px;
-            transition: width 0.4s ease;
-        }
-
-        .section-title:hover::after {
-            width: 68px;
-        }
-
-        .section-sub {
-            font-size: 1rem;
-            color: #4a5e76;
-            max-width: 680px;
-            margin-top: 16px;
-            margin-bottom: 48px;
-            line-height: 1.7;
         }
 
         .grid-3 {
@@ -363,13 +294,11 @@
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: default;
         }
-
         .card:hover {
             border-color: #c9a84c;
             transform: translateY(-6px);
             box-shadow: 0 12px 40px rgba(11, 30, 51, 0.05);
         }
-
         .card-icon {
             font-size: 1.4rem;
             color: #c9a84c;
@@ -383,36 +312,14 @@
             border-radius: 12px;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
         .card:hover .card-icon {
             background: #0b1e33;
             color: #ffffff;
             transform: scale(1.02);
         }
-
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: #0b1e33;
-            letter-spacing: -0.01em;
-        }
-
-        .card .sub {
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: #c9a84c;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #4a5e76;
-            font-size: 0.92rem;
-            line-height: 1.7;
-        }
-
+        .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; color: #0b1e33; }
+        .card .sub { font-size: 0.7rem; font-weight: 500; color: #c9a84c; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+        .card p { color: #4a5e76; font-size: 0.92rem; line-height: 1.7; }
         .card .quote {
             margin-top: 16px;
             padding-top: 16px;
@@ -420,13 +327,80 @@
             font-size: 0.82rem;
             color: #2a4058;
             font-style: italic;
-            line-height: 1.5;
+        }
+        .card .quote i { color: #c9a84c; margin-right: 6px; }
+
+        /* ----- ABOUT US (interactive accordion) ----- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
         }
 
-        .card .quote i {
+        .about-text p {
+            color: #4a5e76;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .accordion {
+            border: 1px solid #eef1f5;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #eef1f5;
+        }
+        .accordion-item:last-child { border-bottom: none; }
+
+        .accordion-header {
+            width: 100%;
+            padding: 18px 24px;
+            background: #fafbfc;
+            border: none;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0b1e33;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            gap: 12px;
+        }
+        .accordion-header:hover {
+            background: #f0f2f6;
+        }
+        .accordion-header i {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             color: #c9a84c;
-            margin-right: 6px;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
+        }
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s ease;
+            padding: 0 24px;
+            background: #ffffff;
+        }
+        .accordion-item.active .accordion-body {
+            max-height: 300px;
+            padding: 0 24px 24px 24px;
+        }
+        .accordion-body p {
+            color: #4a5e76;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin: 0;
         }
 
         /* ----- LEADERS ----- */
@@ -445,36 +419,15 @@
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: default;
         }
-
         .leader-item:hover {
             background: #ffffff;
             border-color: #c9a84c;
             transform: translateY(-4px);
             box-shadow: 0 8px 32px rgba(11, 30, 51, 0.05);
         }
-
-        .leader-item .title {
-            font-weight: 600;
-            color: #0b1e33;
-            font-size: 1.05rem;
-            letter-spacing: -0.01em;
-        }
-
-        .leader-item .role {
-            color: #c9a84c;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 2px;
-            font-weight: 500;
-        }
-
-        .leader-item .desc {
-            margin-top: 14px;
-            font-size: 0.9rem;
-            color: #4a5e76;
-            line-height: 1.7;
-        }
+        .leader-item .title { font-weight: 600; color: #0b1e33; font-size: 1.05rem; }
+        .leader-item .role { color: #c9a84c; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; font-weight: 500; }
+        .leader-item .desc { margin-top: 14px; font-size: 0.9rem; color: #4a5e76; line-height: 1.7; }
 
         /* ----- FOOTER ----- */
         footer {
@@ -484,7 +437,6 @@
             font-size: 0.82rem;
             border-top: 2px solid rgba(201, 168, 76, 0.2);
         }
-
         .footer-grid {
             display: flex;
             justify-content: space-between;
@@ -492,63 +444,46 @@
             flex-wrap: wrap;
             gap: 16px 32px;
         }
-
-        .footer-links {
-            display: flex;
-            gap: 32px;
-        }
-
+        .footer-links { display: flex; gap: 32px; }
         .footer-links a {
             color: rgba(255,255,255,0.4);
             text-decoration: none;
             font-weight: 500;
             transition: all 0.3s ease;
             font-size: 0.8rem;
-            letter-spacing: 0.02em;
         }
-
-        .footer-links a:hover {
-            color: #ffffff;
-        }
-
-        .footer-social {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
+        .footer-links a:hover { color: #ffffff; }
+        .footer-social { display: flex; align-items: center; gap: 22px; }
         .footer-social a {
             color: rgba(255,255,255,0.3);
             text-decoration: none;
             font-size: 1.2rem;
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: inline-flex;
-            align-items: center;
         }
-
         .footer-social a:hover {
             color: #ffffff;
             transform: scale(1.15) translateY(-2px);
         }
-
         .footer-social .label {
             font-size: 0.65rem;
             font-weight: 500;
             color: rgba(255,255,255,0.2);
-            margin-right: 4px;
             text-transform: uppercase;
             letter-spacing: 0.1em;
         }
+        .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.75rem; }
 
-        .footer-copy {
-            color: rgba(255,255,255,0.2);
-            font-size: 0.75rem;
-            letter-spacing: 0.02em;
+        .lang-content { display: inline; }
+
+        /* ----- SCROLL ANIMATIONS (reveal) ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        /* ----- LANGUAGE TOGGLE ----- */
-        .lang-content {
-            display: inline;
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ----- RESPONSIVE ----- */
@@ -557,36 +492,20 @@
                 grid-template-columns: 1fr;
                 gap: 32px;
             }
-            .hero-flag {
-                justify-content: flex-start;
-            }
-            .hero-flag img {
-                max-height: 180px;
-            }
-            .grid-3, .leader-grid, .attributes-grid {
+            .hero-flag img { margin-left: 0; max-height: 180px; }
+            .grid-3, .leader-grid, .attributes-grid, .about-grid {
                 grid-template-columns: 1fr 1fr;
             }
-            .container {
-                padding: 0 28px;
-            }
-            .gov-badge {
-                display: none;
-            }
+            .container { padding: 0 28px; }
+            .gov-badge { display: none; }
         }
 
         @media (max-width: 600px) {
-            .grid-3, .leader-grid, .attributes-grid {
+            .grid-3, .leader-grid, .attributes-grid, .about-grid {
                 grid-template-columns: 1fr;
             }
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            .hero p {
-                font-size: 0.95rem;
-            }
-            .logo-group .coa-main {
-                height: 44px;
-            }
+            .hero h1 { font-size: 2.2rem; }
+            .logo-group .coa-main { height: 44px; }
             .header-inner {
                 flex-direction: column;
                 align-items: flex-start;
@@ -601,38 +520,13 @@
                 align-items: flex-start;
                 gap: 14px;
             }
-            .footer-social {
-                margin-top: 4px;
-            }
-            .section-title {
-                font-size: 1.6rem;
-            }
-            .attr-item {
-                padding: 16px 18px;
-            }
-            .attr-item img {
-                width: 48px;
-                height: 48px;
-            }
-            .container {
-                padding: 0 20px;
-            }
-            .card {
-                padding: 20px 18px 18px 18px;
-            }
-            .leader-item {
-                padding: 20px 18px 22px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            .lang-btn {
-                padding: 4px 12px;
-                font-size: 0.6rem;
-            }
+            .section-title { font-size: 1.6rem; }
+            .attr-item { padding: 16px 18px; }
+            .attr-item img { width: 48px; height: 48px; }
+            .container { padding: 0 20px; }
+            .accordion-header { font-size: 0.85rem; padding: 14px 18px; }
+            .accordion-body { padding: 0 18px; }
+            .accordion-item.active .accordion-body { padding: 0 18px 18px 18px; }
         }
     </style>
 </head>
@@ -681,10 +575,10 @@
     <!-- NATIONAL ATTRIBUTES -->
     <section class="attributes-section">
         <div class="container">
-            <h2 class="section-title animate animate-delay-1">
+            <h2 class="section-title reveal">
                 <span data-es="Atributos Nacionales" data-en="National Attributes" class="lang-content">Atributos Nacionales</span>
             </h2>
-            <p class="section-sub animate animate-delay-2">
+            <p class="section-sub reveal">
                 <span data-es="Símbolos que representan la identidad, la naturaleza y el espíritu de la República Democrática de Cuba." 
                       data-en="Symbols that represent the identity, nature, and spirit of the Democratic Republic of Cuba." 
                       class="lang-content">
@@ -692,7 +586,7 @@
                 </span>
             </p>
             <div class="attributes-grid">
-                <div class="attr-item animate animate-delay-1">
+                <div class="attr-item reveal">
                     <img src="Cubaanse_Trogon.jpg" alt="Tocororo">
                     <div class="attr-info">
                         <span class="attr-name" data-es="Tocororo" data-en="Tocororo" class="lang-content">Tocororo</span>
@@ -700,7 +594,7 @@
                         <span class="attr-sci">Priotelus temnurus</span>
                     </div>
                 </div>
-                <div class="attr-item animate animate-delay-2">
+                <div class="attr-item reveal">
                     <img src="mariposa.jpeg" alt="Mariposa / Butterfly Jasmine">
                     <div class="attr-info">
                         <span class="attr-name" data-es="Mariposa" data-en="Butterfly Jasmine" class="lang-content">Mariposa</span>
@@ -708,7 +602,7 @@
                         <span class="attr-sci">Hedychium coronarium</span>
                     </div>
                 </div>
-                <div class="attr-item animate animate-delay-3">
+                <div class="attr-item reveal">
                     <img src="lapalmareal.jpeg" alt="Palma Real / Royal Palm">
                     <div class="attr-info">
                         <span class="attr-name" data-es="Palma Real" data-en="Royal Palm" class="lang-content">Palma Real</span>
@@ -720,13 +614,104 @@
         </div>
     </section>
 
+    <!-- ABOUT US (with accordion) -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">
+                <span data-es="Sobre Nosotros" data-en="About Us" class="lang-content">Sobre Nosotros</span>
+            </h2>
+            <p class="section-sub reveal">
+                <span data-es="Conoce la historia, los valores y la visión de la República Democrática de Cuba." 
+                      data-en="Learn about the history, values, and vision of the Democratic Republic of Cuba." 
+                      class="lang-content">
+                    Conoce la historia, los valores y la visión de la República Democrática de Cuba.
+                </span>
+            </p>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p data-es="La República Democrática de Cuba nace como un proyecto de libertad y justicia, rompiendo con décadas de autoritarismo y centralismo. Nuestra nación se fundamenta en el respeto a la dignidad humana, la propiedad privada y el estado de derecho." 
+                       data-en="The Democratic Republic of Cuba was born as a project of freedom and justice, breaking with decades of authoritarianism and centralism. Our nation is founded on respect for human dignity, private property, and the rule of law." 
+                       class="lang-content">
+                        La República Democrática de Cuba nace como un proyecto de libertad y justicia, rompiendo con décadas de autoritarismo y centralismo. Nuestra nación se fundamenta en el respeto a la dignidad humana, la propiedad privada y el estado de derecho.
+                    </p>
+                    <p data-es="Somos una federación de provincias autónomas que comparten un mismo destino y una misma Constitución. Nuestro modelo combina la libertad individual con la responsabilidad social, garantizando que cada ciudadano tenga acceso a salud, educación y oportunidades reales de progreso." 
+                       data-en="We are a federation of autonomous provinces that share a common destiny and a single Constitution. Our model combines individual freedom with social responsibility, ensuring that every citizen has access to health, education, and real opportunities for progress." 
+                       class="lang-content">
+                        Somos una federación de provincias autónomas que comparten un mismo destino y una misma Constitución. Nuestro modelo combina la libertad individual con la responsabilidad social, garantizando que cada ciudadano tenga acceso a salud, educación y oportunidades reales de progreso.
+                    </p>
+                    <p data-es="Guiados por los principios del liberalismo y la democracia, trabajamos para construir una Cuba próspera, abierta al mundo y fiel a sus raíces culturales. Nuestra identidad se forja en la diversidad, el mérito y el esfuerzo colectivo." 
+                       data-en="Guided by the principles of liberalism and democracy, we work to build a prosperous Cuba, open to the world and faithful to its cultural roots. Our identity is forged in diversity, merit, and collective effort." 
+                       class="lang-content">
+                        Guiados por los principios del liberalismo y la democracia, trabajamos para construir una Cuba próspera, abierta al mundo y fiel a sus raíces culturales. Nuestra identidad se forja en la diversidad, el mérito y el esfuerzo colectivo.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <div class="accordion">
+                        <div class="accordion-item active">
+                            <button class="accordion-header">
+                                <span data-es="¿Qué es la República Democrática de Cuba?" data-en="What is the Democratic Republic of Cuba?" class="lang-content">¿Qué es la República Democrática de Cuba?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                <p data-es="Es un Estado soberano, liberal y descentralizado, fundado en 2026 tras un proceso de transición democrática. Su modelo se basa en la propiedad privada, el estado de derecho y una economía social de mercado." 
+                                   data-en="It is a sovereign, liberal, decentralized state, founded in 2026 after a democratic transition process. Its model is based on private property, rule of law, and a social market economy." 
+                                   class="lang-content">
+                                    Es un Estado soberano, liberal y descentralizado, fundado en 2026 tras un proceso de transición democrática. Su modelo se basa en la propiedad privada, el estado de derecho y una economía social de mercado.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span data-es="¿Cuáles son sus principios fundamentales?" data-en="What are its fundamental principles?" class="lang-content">¿Cuáles son sus principios fundamentales?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                <p data-es="Libertad individual, propiedad privada, estado de derecho, democracia representativa, federalismo, economía de mercado, y un sólido sistema de garantías sociales que incluye salud, educación y pensiones universales." 
+                                   data-en="Individual freedom, private property, rule of law, representative democracy, federalism, market economy, and a solid system of social guarantees including universal health, education, and pensions." 
+                                   class="lang-content">
+                                    Libertad individual, propiedad privada, estado de derecho, democracia representativa, federalismo, economía de mercado, y un sólido sistema de garantías sociales que incluye salud, educación y pensiones universales.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span data-es="¿Cómo se organiza el poder?" data-en="How is power organized?" class="lang-content">¿Cómo se organiza el poder?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                <p data-es="El poder se organiza en tres ramas: Ejecutivo (Presidente elegido por voto directo), Legislativo (Parlamento bicameral) y Judicial (Tribunal Supremo independiente). Las provincias gozan de autonomía dentro del marco federal." 
+                                   data-en="Power is organized into three branches: Executive (President directly elected), Legislative (bicameral Parliament), and Judicial (independent Supreme Court). Provinces enjoy autonomy within the federal framework." 
+                                   class="lang-content">
+                                    El poder se organiza en tres ramas: Ejecutivo (Presidente elegido por voto directo), Legislativo (Parlamento bicameral) y Judicial (Tribunal Supremo independiente). Las provincias gozan de autonomía dentro del marco federal.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span data-es="¿Qué relación tiene con la comunidad internacional?" data-en="What is its relationship with the international community?" class="lang-content">¿Qué relación tiene con la comunidad internacional?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-body">
+                                <p data-es="Cuba mantiene relaciones diplomáticas abiertas con todas las naciones basadas en el respeto mutuo, la cooperación y el comercio libre. Es miembro activo de organizaciones internacionales y promueve la paz y el desarrollo sostenible." 
+                                   data-en="Cuba maintains open diplomatic relations with all nations based on mutual respect, cooperation, and free trade. It is an active member of international organizations and promotes peace and sustainable development." 
+                                   class="lang-content">
+                                    Cuba mantiene relaciones diplomáticas abiertas con todas las naciones basadas en el respeto mutuo, la cooperación y el comercio libre. Es miembro activo de organizaciones internacionales y promueve la paz y el desarrollo sostenible.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CONSTITUTIONAL PRINCIPLES -->
     <section>
         <div class="container">
-            <h2 class="section-title animate animate-delay-1">
+            <h2 class="section-title reveal">
                 <span data-es="Principios Constitucionales" data-en="Constitutional Principles" class="lang-content">Principios Constitucionales</span>
             </h2>
-            <p class="section-sub animate animate-delay-2">
+            <p class="section-sub reveal">
                 <span data-es="La Constitución de 2026 establece los cimientos de una república liberal, descentralizada y social." 
                       data-en="The 2026 Constitution establishes the foundations of a liberal, decentralized, and social republic." 
                       class="lang-content">
@@ -734,7 +719,7 @@
                 </span>
             </p>
             <div class="grid-3">
-                <div class="card animate animate-delay-1">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-gavel"></i></div>
                     <h3 data-es="Estado de Derecho" data-en="Rule of Law" class="lang-content">Estado de Derecho</h3>
                     <div class="sub" data-es="Art. 1 · 4 · 5" data-en="Art. 1 · 4 · 5" class="lang-content">Art. 1 · 4 · 5</div>
@@ -745,7 +730,7 @@
                     </p>
                     <div class="quote"><i class="fas fa-quote-left"></i> <span data-es="“Poder al servicio de la persona”" data-en="“Power at the service of the person”" class="lang-content">“Poder al servicio de la persona”</span></div>
                 </div>
-                <div class="card animate animate-delay-2">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-coins"></i></div>
                     <h3 data-es="Economía de Mercado" data-en="Market Economy" class="lang-content">Economía de Mercado</h3>
                     <div class="sub" data-es="Art. 12 · 13" data-en="Art. 12 · 13" class="lang-content">Art. 12 · 13</div>
@@ -756,7 +741,7 @@
                     </p>
                     <div class="quote"><i class="fas fa-quote-left"></i> <span data-es="“Impuesto plano, sin progresividad”" data-en="“Flat tax, no progressivity”" class="lang-content">“Impuesto plano, sin progresividad”</span></div>
                 </div>
-                <div class="card animate animate-delay-3">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
                     <h3 data-es="Libertades Individuales" data-en="Individual Liberties" class="lang-content">Libertades Individuales</h3>
                     <div class="sub" data-es="Art. 7 · 8 · 9" data-en="Art. 7 · 8 · 9" class="lang-content">Art. 7 · 8 · 9</div>
@@ -774,10 +759,10 @@
     <!-- SOCIAL STATE -->
     <section>
         <div class="container">
-            <h2 class="section-title animate animate-delay-1">
+            <h2 class="section-title reveal">
                 <span data-es="Estado Social y Garantías" data-en="Social State &amp; Guarantees" class="lang-content">Estado Social y Garantías</span>
             </h2>
-            <p class="section-sub animate animate-delay-2">
+            <p class="section-sub reveal">
                 <span data-es="Salud, educación y pensiones gratuitas como inversión en capital humano, no como asistencia." 
                       data-en="Free health, education and pensions as investment in human capital, not welfare." 
                       class="lang-content">
@@ -785,7 +770,7 @@
                 </span>
             </p>
             <div class="grid-3">
-                <div class="card animate animate-delay-1">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
                     <h3 data-es="Sanidad Universal" data-en="Universal Healthcare" class="lang-content">Sanidad Universal</h3>
                     <p data-es="Asistencia gratuita en toda la red pública. Libertad de elegir entre sistema público y privado." 
@@ -794,7 +779,7 @@
                        Asistencia gratuita en toda la red pública. Libertad de elegir entre sistema público y privado.
                     </p>
                 </div>
-                <div class="card animate animate-delay-2">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
                     <h3 data-es="Educación Libre" data-en="Free Education" class="lang-content">Educación Libre</h3>
                     <p data-es="Primaria, secundaria y universidad gratuitas. Apertura total a escuelas privadas y religiosas." 
@@ -803,7 +788,7 @@
                        Primaria, secundaria y universidad gratuitas. Apertura total a escuelas privadas y religiosas.
                     </p>
                 </div>
-                <div class="card animate animate-delay-3">
+                <div class="card reveal">
                     <div class="card-icon"><i class="fas fa-users"></i></div>
                     <h3 data-es="Pensiones y Familia" data-en="Pensions &amp; Family" class="lang-content">Pensiones y Familia</h3>
                     <p data-es="Pensión básica garantizada. Licencia de maternidad de 4 meses y subsidio hasta 1.5 años." 
@@ -819,10 +804,10 @@
     <!-- FEDERAL STRUCTURE -->
     <section style="border-bottom: none;">
         <div class="container">
-            <h2 class="section-title animate animate-delay-1">
+            <h2 class="section-title reveal">
                 <span data-es="Estructura Federal" data-en="Federal Structure" class="lang-content">Estructura Federal</span>
             </h2>
-            <p class="section-sub animate animate-delay-2">
+            <p class="section-sub reveal">
                 <span data-es="Parlamento bicameral, Presidente electo y tribunales independientes. Prohibición de ideologías colectivistas en las provincias." 
                       data-en="Bicameral Parliament, elected President, and independent courts. Prohibition of collectivist ideologies in provinces." 
                       class="lang-content">
@@ -830,7 +815,7 @@
                 </span>
             </p>
             <div class="leader-grid">
-                <div class="leader-item animate animate-delay-1">
+                <div class="leader-item reveal">
                     <div class="title" data-es="Parlamento Federal" data-en="Federal Parliament" class="lang-content">Parlamento Federal</div>
                     <div class="role" data-es="Bicameral" data-en="Bicameral" class="lang-content">Bicameral</div>
                     <div class="desc" data-es="Cámara de Representantes (4 años) + Senado (6 años). Cada provincia elige 2 senadores." 
@@ -839,7 +824,7 @@
                          Cámara de Representantes (4 años) + Senado (6 años). Cada provincia elige 2 senadores.
                     </div>
                 </div>
-                <div class="leader-item animate animate-delay-2">
+                <div class="leader-item reveal">
                     <div class="title" data-es="Presidente" data-en="President" class="lang-content">Presidente</div>
                     <div class="role" data-es="Ejecutivo" data-en="Executive" class="lang-content">Ejecutivo</div>
                     <div class="desc" data-es="Elegido por voto directo, 5 años, máximo 2 mandatos. Defensor de la Constitución liberal." 
@@ -848,7 +833,7 @@
                          Elegido por voto directo, 5 años, máximo 2 mandatos. Defensor de la Constitución liberal.
                     </div>
                 </div>
-                <div class="leader-item animate animate-delay-3">
+                <div class="leader-item reveal">
                     <div class="title" data-es="Tribunal Supremo" data-en="Supreme Court" class="lang-content">Tribunal Supremo</div>
                     <div class="role" data-es="Poder Judicial" data-en="Judicial Power" class="lang-content">Poder Judicial</div>
                     <div class="desc" data-es="Magistrados inamovibles. Control de constitucionalidad de leyes provinciales." 
@@ -886,6 +871,7 @@
 
 <script>
     (function() {
+        // Language toggle
         const btns = document.querySelectorAll('.lang-btn');
         const elements = document.querySelectorAll('.lang-content');
 
@@ -911,6 +897,40 @@
                 setLang(this.dataset.lang);
             });
         });
+
+        // Accordion
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Close all siblings
+                const parent = item.parentElement;
+                parent.querySelectorAll('.accordion-item').forEach(child => {
+                    child.classList.remove('active');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll reveal (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
     })();
 </script>
 
